@@ -94,6 +94,13 @@ You can enable this feature by setting a non-zero value to the page size paramet
 
 .. tip:: when setting a ``$ldap_page_size`` value > 0, service-desk sends a ``LDAP_CONTROL_PAGEDRESULTS`` control along with the search, and loop for each page
 
+You can set base of the search used when login to service desk in ``$ldap_login_base``.
+This is useful, when service desk admins are seperated from users they should be able to handle:
+
+.. code-block:: php
+
+    $ldap_login_base = $ldap_user_base;
+
 
 Size limit
 ----------

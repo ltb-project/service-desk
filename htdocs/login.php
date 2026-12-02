@@ -51,7 +51,7 @@ if ($result == "" and ($auth_type === "header" or ($auth_type === "ldap" and $ac
 
     $search_login = ldap_escape($login, "", LDAP_ESCAPE_FILTER);
     $ldap_filter = str_replace("{login}", $search_login, $ldap_login_filter);
-    $search = $ldapInstance->search_with_scope($ldap_scope, $ldap_user_base, $ldap_filter, array($ldap_login_attribute));
+    $search = $ldapInstance->search_with_scope($ldap_scope, $ldap_login_base, $ldap_filter, array($ldap_login_attribute));
 
     $errno = ldap_errno($ldap);
     if ( $errno ) {
