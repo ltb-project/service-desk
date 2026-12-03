@@ -47,7 +47,7 @@
                                 {if !({$entry.$attribute.0})}
                                 {include 'value_editor.tpl' item=$item itemindex=0 value="" type=$type list=$item_list.$item multivalued=$multivalued pattern=$pattern required=$required truncate_value_after=10000}
                                 {else}
-                                    {foreach from=$entry.{$attribute} item=$value name=updatevalue}
+                                    {foreach from=$entry.$attribute item=value name=updatevalue}
                                         {include 'value_editor.tpl' item=$item itemindex=$smarty.foreach.updatevalue.index multivalued=$multivalued pattern=$pattern required=$required value=$value type=$type list=$item_list.$item truncate_value_after=10000}
                                     {/foreach}
                                 {/if}
